@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#58cc02"><title>にほんご | 일본어 모험</title>
+<style>
+:root{--g:#58cc02;--gd:#46a302;--ink:#263238;--muted:#7a898f;--line:#e7edef;--bg:#f6f9fa;--blue:#1cb0f6;--gold:#ffc800;--red:#ff4b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}.shell{max-width:540px;min-height:100dvh;background:white;margin:auto;padding-bottom:90px;box-shadow:0 0 35px #1d343b0c}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:20px;font-weight:1000;color:var(--gd)}.topstats{display:flex;gap:8px;font-weight:900;font-size:13px}.topstats span{background:#fff6e2;border-radius:12px;padding:7px 9px;color:#e58a00}
+main{padding:18px}.hero{background:linear-gradient(135deg,#efffe5,#e5f8ff);border:1px solid #d9efce;border-radius:22px;padding:18px;margin-bottom:17px}.eyebrow{font-size:11px;font-weight:1000;letter-spacing:1.2px;color:var(--gd)}h1{font-size:25px;line-height:1.2;margin:7px 0}h2{font-size:19px;margin:22px 0 12px}p{line-height:1.55}.muted{color:var(--muted)}.tiny{font-size:12px}.progress{height:10px;border-radius:20px;background:#dce8dd;overflow:hidden}.progress i{height:100%;display:block;background:var(--g);width:0%;transition:.3s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#f5f8f9;border-radius:14px;text-align:center;padding:11px 4px}.stat b{font-size:20px;display:block}.stat small{font-size:10px;color:var(--muted);font-weight:800}
+.unithead{display:flex;align-items:center;justify-content:space-between;padding:15px 15px 12px;border-radius:17px 17px 0 0;color:white}.unithead h3{margin:0;font-size:16px}.unithead small{opacity:.9}.unitbody{border:1px solid var(--line);border-top:0;border-radius:0 0 17px 17px;padding:14px;margin-bottom:17px}.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}.node{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);font-size:11px;font-weight:850}.bubble{width:61px;height:61px;border-radius:50%;background:var(--g);border-bottom:5px solid var(--gd);color:#fff;display:grid;place-items:center;font-size:25px;font-weight:1000;box-shadow:0 3px 0 #e5f2dd}.node.locked .bubble{background:#dce3e6;border-color:#c5cfd3;color:#fff}.node.done .bubble{background:var(--gold);border-color:#e0a900}.node:active{transform:translateY(2px)}.unitfoot{font-size:12px;color:var(--muted);margin-top:13px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);z-index:8;display:flex;justify-content:space-around;background:white;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:#8a969b;font-size:11px;font-weight:900;display:grid;gap:3px;justify-items:center;min-width:65px}.nav button b{font-size:22px}.nav button.active{color:var(--gd)}
+.primary{border:0;border-bottom:4px solid var(--gd);border-radius:14px;background:var(--g);color:#fff;font-weight:1000;padding:14px;width:100%;margin-top:12px}.outline{border:2px solid var(--line);background:white;border-radius:14px;padding:12px;font-weight:850;color:var(--ink)}.lessonTop{display:flex;align-items:center;gap:10px}.exit{border:0;background:none;font-size:23px;color:#879399}.bar{height:10px;background:#e9eff1;border-radius:20px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0}.heart{color:#ff4b4b;font-weight:1000}.question{font-size:20px;font-weight:1000;margin:28px 0 8px}.hint{font-size:13px;color:var(--muted)}.target{font-size:68px;font-weight:900;text-align:center;margin:25px 0 12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.answer{border:2px solid var(--line);border-radius:14px;padding:15px 8px;background:white;font-size:17px;font-weight:900}.answer.sel{border-color:var(--blue);background:#eefaff}.answer.right{border-color:var(--g);background:#f1ffe9}.answer.wrong{border-color:var(--red);background:#fff1f1}.feedback{padding:14px;border-radius:14px;margin-top:15px;font-weight:850}.feedback.good{background:#efffe7;color:#368600}.feedback.bad{background:#fff0ef;color:#c43d3d}.bottomAction{position:sticky;bottom:78px;background:white;padding-top:12px}
+.learnCard{border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.kanaGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}.kana{background:#f6f9fa;border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center}.kana strong{display:block;font-size:27px}.kana small{color:var(--muted);font-weight:850}.phrase{border-bottom:1px solid var(--line);padding:13px 0}.phrase:last-child{border:0}.phrase b{font-size:20px}.reading{color:var(--blue);font-size:13px;font-weight:750;margin:4px 0}.meaning{color:var(--muted);font-size:13px}.center{text-align:center}.medal{font-size:65px;margin:30px 0 10px}.hidden{display:none!important}
+
+.writepanel{border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;background:#fbfdfd}
+.writehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.writechar{font-size:42px;font-weight:900;color:#cbd7dc;line-height:1}
+.writecanvas{display:block;width:100%;height:245px;background-color:#fff;border:2px solid #dfe8eb;border-radius:15px;touch-action:none;margin-top:12px}
+.writebuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.strokeSteps{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.strokeStep{background:#edf8e8;color:#378400;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:850}
+.writehint{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Clean visual refresh */
+:root{--g:#65b84a;--gd:#438c32;--ink:#202b35;--muted:#74818a;--line:#e8edf0;--bg:#f3f6f7;--blue:#4389d8}
+body{background:#f3f6f7;color:var(--ink);letter-spacing:-.15px}
+.shell{max-width:560px;background:#fbfcfd;box-shadow:0 8px 40px #2632380d}
+header{padding:15px 20px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.logo{font-size:19px;letter-spacing:-.6px}
+.topstats span{background:#f0f7eb;color:#438c32;border:1px solid #e1eed9}
+main{padding:20px}
+.hero{background:linear-gradient(135deg,#f0f8ec,#f0f6fb);border:1px solid #e4eddf;border-radius:24px;padding:21px;box-shadow:0 6px 18px #314b3b08}
+.hero h1{font-size:26px;letter-spacing:-1.1px}
+.stats{gap:9px}.stat{background:white;border:1px solid #edf0f2;border-radius:16px;padding:13px 4px;box-shadow:0 3px 10px #26323805}
+.unithead{padding:17px;border-radius:18px!important}.unitbody{background:#fff;border-color:#edf0f2;border-radius:0 0 18px 18px!important;padding:15px}
+.bubble{width:58px;height:58px;box-shadow:0 3px 0 #e5f2dd}.node{line-height:1.35}
+.nav{width:min(560px,100%);padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(12px);box-shadow:0 -5px 20px #26323808}
+.nav button{min-width:58px;font-size:11px}.nav button b{font-size:21px}
+.learnCard{background:#fff;border:1px solid #e9eef0;border-radius:20px;padding:17px;box-shadow:0 4px 14px #26323805}
+.phrase{padding:15px 0;position:relative}.phrase b{font-size:20px;letter-spacing:.1px}
+.reading{font-size:14px;color:#4389d8}.meaning{font-size:13px;line-height:1.5}
+.primary{background:linear-gradient(180deg,#6ac64d,#5bb13e);border-bottom-color:#438c32;border-radius:15px;box-shadow:0 4px 12px #65b84a22}
+.outline{border-color:#e3e9ec;border-radius:13px}.question{font-size:19px;line-height:1.45}
+.answer{border-radius:15px;border-width:1.5px;background:#fff;min-height:58px}.feedback{border-radius:15px}
+.writepanel{border-radius:20px}.writecanvas{border-radius:15px}
+.review-action{border:1px solid #e4e9ec;background:#fff;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:800;color:#73808a}
+.review-action.saved{background:#fff8df;border-color:#f0d98a;color:#9a7510}
+.review-list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f2}
+.review-list-item:last-child{border:0}.review-list-item .jp{font-size:19px;font-weight:900}
+.review-list-item .sub{font-size:12px;color:var(--muted);margin-top:3px}.review-list-item button{flex-shrink:0}
+.section-kicker{font-size:11px;font-weight:950;letter-spacing:1px;color:var(--gd)}
+@media(max-width:380px){main{padding:15px}.hero{padding:17px}.nodes{gap:10px 5px}.bubble{width:54px;height:54px}}
+
+/* Wrong notes, dialogue practice, and learning analytics */
+.feature-tabs{display:flex;gap:7px;overflow:auto;margin:14px 0;padding-bottom:3px}
+.feature-tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:850;color:var(--muted)}
+.feature-tabs button.active{background:#edf7e9;border-color:#cfe5c5;color:var(--gd)}
+.note-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.note-row:last-child{border:0}
+.note-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.dialogue-bubble{background:#f1f6f8;border-radius:16px 16px 16px 4px;padding:14px;margin:14px 0}
+.dialogue-bubble .jp{font-size:22px;font-weight:900}
+.dialogue-choice{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;margin:6px 0}
+.dialogue-choice .jp{font-size:17px;font-weight:850}
+.dialogue-choice .reading{margin:3px 0 0}
+.chart-bars{display:flex;align-items:end;gap:7px;height:105px;margin:14px 0 5px}
+.chart-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;font-size:10px;color:var(--muted)}
+.chart-day i{display:block;width:100%;max-width:24px;background:#70bd55;border-radius:6px 6px 2px 2px;min-height:3px}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#58cc02">
+<meta name="description" content="여행 일본어를 회화와 문법으로 배우고 복습하는 학습 앱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="にほんご">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body><div class="shell">
+<header><div class="logo">にほんご 🇯🇵</div><div class="topstats"><span>⭐ XP <b id="xp">0</b></span></div></header>
+<main id="path">
+<section class="hero"><div class="eyebrow">MY JAPANESE JOURNEY</div><h1>오늘도 한 단계 성장! 🌱</h1><p class="muted tiny">회화와 문법은 따로, 문자는 상황에 맞춰 조금씩 배워요.</p><div class="progress"><i id="allbar"></i></div><div class="tiny muted" id="alltext" style="margin-top:7px">0 / 36 레슨 완료</div></section>
+<div class="stats"><div class="stat"><b id="completed">0</b><small>완료 레슨</small></div><div class="stat"><b id="totalxp">0</b><small>획득 XP</small></div><div class="stat"><b id="accuracy">—</b><small>정답률</small></div></div>
+<div id="units"></div>
+</main>
+<main id="lesson" class="hidden"></main>
+<main id="review" class="hidden"></main>
+<main id="profile" class="hidden"><div class="eyebrow">MY PROGRESS</div><h1>나의 학습 현황</h1><div class="stats"><div class="stat"><b id="pDone">0</b><small>완료 레슨</small></div><div class="stat"><b id="pXp">0</b><small>획득 XP</small></div><div class="stat"><b id="pAcc">—</b><small>정답률</small></div></div><div id="analytics"></div><div class="learnCard"><b>학습 목표</b><p class="muted tiny">회화와 문법을 따로 배우고, 각 회화 상황에 등장하는 문자만 그때그때 익혀요.</p></div><button class="outline" style="width:100%" onclick="resetProgress()">학습 기록 초기화</button></main>
+<nav class="nav"><button class="active" onclick="showTab('path',this)"><b>🗺️</b>학습 경로</button><button onclick="openLesson('greet1')"><b>📚</b>학습하기</button><button onclick="showTab('review',this)"><b>🔖</b>저장·복습</button><button onclick="showTab('profile',this)"><b>🏆</b>내 기록</button></nav>
+</div>
+<script>
+const curriculum=[
+{title:'회화 학습 경로',desc:'실제 여행 상황에서 말하고 듣는 표현을 단계별로 익혀요.',color:'#20b99a',icon:'🗣️',track:'conversation',lessons:[
+['greet1','인사와 감사','👋'],['greet2','부탁과 사과','🙏'],['greet3','자기소개','🙋'],['greet4','못 알아들었을 때','💬'],
+['food1','식당에 들어가기','🍜'],['food2','메뉴 주문하기','🥢'],['food3','추천과 요청','🍱'],['food4','계산하기','💴'],
+['move1','역과 표 구매','🚉'],['move2','길 물어보기','🗺️'],['move3','택시 타기','🚕'],['move4','호텔 체크인','🏨'],
+['real1','편의점에서','🏪'],['real2','쇼핑하기','🛍️'],['real3','카페에서','☕'],['real4','여행 종합 미션','🗾'],
+['scene1','공항과 수하물','🧳'],['scene2','분실물과 도움 요청','🆘'],['scene3','몸이 아플 때','💊'],['scene4','곤란한 상황 설명','🧭']
+]},
+{title:'문법 학습 경로',desc:'문장 구조부터 조사와 동사 활용까지 차근차근 배워요.',color:'#5578d8',icon:'✏️',track:'grammar',lessons:[
+['gram1','문장 구조와 です','1'],['gram2','は와 の','2'],['gram3','を와 で','3'],['gram4','동사 현재와 과거','4'],['gram5','부정 표현과 형용사','5']
+]}
+];
+const hiraRows=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','','','','']];
+const romRows=[['a','i','u','e','o'],['ka','ki','ku','ke','ko'],['sa','shi','su','se','so'],['ta','chi','tsu','te','to'],['na','ni','nu','ne','no'],['ha','hi','fu','he','ho'],['ma','mi','mu','me','mo'],['ya','','yu','','yo'],['ra','ri','ru','re','ro'],['wa','','','','wo'],['n','','','','']];
+const content={
+hira1:{title:'모음 5개 익히기',intro:'히라가나의 출발점! 다섯 모음의 모양과 소리를 연결해요.',kind:'kana',writing:true,items:[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o']]},
+hira2:{title:'か행과 さ행',intro:'자음과 모음이 합쳐지는 규칙을 익혀요.',kind:'kana',writing:true,items:[['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']]},
+hira3:{title:'た행과 な행',intro:'자주 나오는 글자들을 묶어서 연습해요.',kind:'kana',writing:true,items:[['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no']]},
+hira4:{title:'は행과 ま행',intro:'글자 모양을 구별하며 읽어 봐요.',kind:'kana',writing:true,items:[['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo']]},
+hira5:{title:'や·ら·わ·ん',intro:'히라가나 기본 46자를 완성해요.',kind:'kana',writing:true,items:[['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','wo'],['ん','n']]},
+hira6:{title:'히라가나 종합 복습',intro:'배운 글자를 섞어서 읽는 연습을 해요.',kind:'review'},
+kata1:{title:'가타카나 모음',intro:'외래어 표기에 쓰이는 가타카나를 시작해요.',kind:'kana',writing:true,items:[['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o']]},
+kata2:{title:'カ·サ·タ 행',intro:'가타카나 기본 글자에 익숙해져요.',kind:'kana',writing:true,items:[['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so']]},
+kata3:{title:'ナ·ハ·マ 행',intro:'비슷한 글자를 구별해요.',kind:'kana',writing:true,items:[['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo']]},
+kata4:{title:'ヤ·ラ·ワ 행',intro:'가타카나 기본 글자를 마무리해요.',kind:'kana',writing:true,items:[['ヤ','ya'],['ユ','yu'],['ヨ','yo'],['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],['ワ','wa'],['ヲ','wo'],['ン','n']]},
+kata5:{title:'가타카나 복습',intro:'가타카나를 보고 소리를 떠올려 봐요.',kind:'review'},
+greet1:{title:'인사와 감사',intro:'처음 만났을 때와 헤어질 때 쓰는 표현이에요.',kind:'phrase',items:[['こんにちは','곤니치와','안녕하세요'],['おはようございます','오하요 고자이마스','좋은 아침입니다'],['こんばんは','곤방와','안녕하세요 (저녁)'],['ありがとうございます','아리가토 고자이마스','감사합니다'],['さようなら','사요나라','안녕히 가세요']]},
+greet2:{title:'부탁과 사과',intro:'여행 중 가장 자주 쓰는 만능 표현을 배워요.',kind:'phrase',items:[['すみません','스미마센','실례합니다 / 죄송합니다'],['お願いします','오네가이시마스','부탁합니다'],['大丈夫です','다이조부데스','괜찮습니다'],['はい','하이','네'],['いいえ','이이에','아니요']]},
+greet3:{title:'자기소개',intro:'이름과 출신을 간단하게 말해 봐요.',kind:'phrase',items:[['はじめまして','하지메마시테','처음 뵙겠습니다'],['韓国から来ました','칸코쿠카라 키마시타','한국에서 왔습니다'],['私は〇〇です','와타시와 〇〇데스','저는 〇〇입니다'],['よろしくお願いします','요로시쿠 오네가이시마스','잘 부탁드립니다']]},
+greet4:{title:'못 알아들었을 때',intro:'대화가 막혀도 당황하지 않도록 준비해요.',kind:'phrase',items:[['もう一度お願いします','모오 이치도 오네가이시마스','한 번 더 말씀해 주세요'],['ゆっくり話してください','윳쿠리 하나시테 쿠다사이','천천히 말해 주세요'],['日本語が少しだけ分かります','니혼고가 스코시다케 와카리마스','일본어를 조금만 알아들어요'],['これは何ですか','코레와 난데스카','이것은 무엇인가요?']]},
+food1:{title:'식당에 들어가기',intro:'인원수를 말하고 자리를 요청해요.',kind:'phrase',items:[['二人です','후타리데스','두 명입니다'],['予約しています','요야쿠 시테이마스','예약했습니다'],['一人です','히토리데스','한 명입니다'],['メニューをください','메뉴우오 쿠다사이','메뉴판 주세요']]},
+food2:{title:'메뉴 주문하기',intro:'원하는 음식을 가리키며 주문해 봐요.',kind:'phrase',items:[['これをください','코레오 쿠다사이','이거 주세요'],['これを一つお願いします','코레오 히토츠 오네가이시마스','이거 하나 부탁합니다'],['水をください','미즈오 쿠다사이','물 주세요'],['持ち帰りできますか','모치카에리 데키마스카','포장할 수 있나요?']]},
+food3:{title:'추천과 요청',intro:'추천을 묻고 필요한 것을 요청해요.',kind:'phrase',items:[['おすすめは何ですか','오스스메와 난데스카','추천 메뉴가 뭐예요?'],['辛くしないでください','카라쿠 시나이데 쿠다사이','맵지 않게 해 주세요'],['アレルギーがあります','아레루기이가 아리마스','알레르기가 있어요'],['とてもおいしいです','토테모 오이시이데스','정말 맛있어요']]},
+food4:{title:'계산하기',intro:'계산과 결제에 필요한 표현이에요.',kind:'phrase',items:[['お会計お願いします','오카이케이 오네가이시마스','계산 부탁합니다'],['別々にできますか','베츠베츠니 데키마스카','따로 계산할 수 있나요?'],['カードで払えますか','카아도데 하라에마스카','카드로 결제할 수 있나요?'],['ごちそうさまでした','고치소사마데시타','잘 먹었습니다']]},
+move1:{title:'역과 표 구매',intro:'목적지와 승강장을 확인해요.',kind:'phrase',items:[['駅はどこですか','에키와 도코데스카','역은 어디예요?'],['大阪までお願いします','오오사카마데 오네가이시마스','오사카까지 부탁합니다'],['何番線ですか','난반센데스카','몇 번 승강장이에요?'],['この電車は大阪に行きますか','코노 덴샤와 오오사카니 이키마스카','이 전철은 오사카에 가나요?']]},
+move2:{title:'길 물어보기',intro:'목적지 위치와 이동 방법을 물어봐요.',kind:'phrase',items:[['トイレはどこですか','토이레와 도코데스카','화장실은 어디예요?'],['ここから遠いですか','코코카라 토오이데스카','여기서 먼가요?'],['まっすぐ行ってください','맛스구 잇테 쿠다사이','곧장 가 주세요'],['道に迷いました','미치니 마요이마시타','길을 잃었어요']]},
+move3:{title:'택시 타기',intro:'목적지를 말하고 요금을 확인해요.',kind:'phrase',items:[['ここまでお願いします','코코마데 오네가이시마스','여기까지 부탁합니다'],['ここで止めてください','코코데 토메테 쿠다사이','여기서 세워 주세요'],['いくらぐらいですか','이쿠라구라이데스카','얼마 정도인가요?']]},
+move4:{title:'호텔 체크인',intro:'예약 확인과 체크인 표현을 익혀요.',kind:'phrase',items:[['チェックインお願いします','첵쿠인 오네가이시마스','체크인 부탁합니다'],['予約しています','요야쿠 시테이마스','예약했습니다'],['パスポートです','파스포오토데스','여권입니다'],['朝食は何時ですか','초오쇼쿠와 난지데스카','아침 식사는 몇 시인가요?']]},
+real1:{title:'편의점에서',intro:'봉투와 데우기, 결제 표현을 배워요.',kind:'phrase',items:[['袋をください','후쿠로오 쿠다사이','봉투 주세요'],['温めますか','아타타메마스카','데워 드릴까요?'],['お願いします','오네가이시마스','네, 부탁합니다'],['大丈夫です','다이조부데스','괜찮습니다']]},
+real2:{title:'쇼핑하기',intro:'가격과 색상, 사이즈를 물어봐요.',kind:'phrase',items:[['いくらですか','이쿠라데스카','얼마예요?'],['これを見せてください','코레오 미세테 쿠다사이','이것을 보여 주세요'],['ほかの色はありますか','호카노 이로와 아리마스카','다른 색은 있나요?'],['試着できますか','시차쿠 데키마스카','입어 봐도 되나요?']]},
+real3:{title:'카페에서',intro:'음료를 주문하고 매장 이용을 말해요.',kind:'phrase',items:[['コーヒーを一つください','코오히이오 히토츠 쿠다사이','커피 하나 주세요'],['店内でお願いします','텐나이데 오네가이시마스','매장에서 먹을게요'],['持ち帰りでお願いします','모치카에리데 오네가이시마스','테이크아웃할게요']]},
+real4:{title:'여행 종합 미션',intro:'실제 여행에서 바로 사용할 핵심 표현을 확인해요.',kind:'phrase',items:[['すみません','스미마센','실례합니다'],['これをください','코레오 쿠다사이','이거 주세요'],['いくらですか','이쿠라데스카','얼마예요?'],['駅はどこですか','에키와 도코데스카','역은 어디예요?'],['ありがとうございます','아리가토 고자이마스','감사합니다']]}
+};
+
+Object.assign(content,{
+gram1:{title:'일본어 문장 기본 구조',intro:'일본어는 보통 주제나 주어를 먼저 말하고, 동사나 설명을 문장 끝에 놓아요.',kind:'grammar',rules:[['기본 어순','주제 + 설명 / 목적어 + 동사','私は学生です。','저는 학생입니다.'],['です','명사 뒤에 붙여 정중하게 말해요.','これは水です。','이것은 물입니다.'],['か','문장 끝에 붙이면 질문이 돼요.','これは水ですか。','이것은 물인가요?']],items:[['私は学生です。','와타시와 가쿠세이데스','저는 학생입니다'],['これは何ですか。','코레와 난데스카','이것은 무엇인가요?'],['日本語です。','니혼고데스','일본어입니다']]},
+gram2:{title:'は와 の 익히기',intro:'주제를 나타내는 は와 소유·소속을 나타내는 の를 배워요.',kind:'grammar',rules:[['は','문장의 주제를 표시해요. 조사로 쓰일 때는 ‘와’라고 읽어요.','私は韓国人です。','저는 한국인입니다.'],['の','명사와 명사를 연결해 ‘~의’를 나타내요.','これは私のかばんです。','이것은 제 가방입니다.']],items:[['私は韓国人です。','와타시와 칸코쿠진데스','저는 한국인입니다'],['私のかばんです。','와타시노 카반데스','제 가방입니다'],['日本の食べ物です。','니혼노 타베모노데스','일본 음식입니다']]},
+gram3:{title:'を와 で 익히기',intro:'목적어를 나타내는 を와 행동이 이루어지는 장소를 나타내는 で를 배워요.',kind:'grammar',rules:[['を','동작의 대상, 즉 ‘~을/를’을 표시해요. 발음은 ‘오’예요.','水を飲みます。','물을 마십니다.'],['で','행동이 이루어지는 장소나 수단을 나타내요.','レストランで食べます。','식당에서 먹습니다.']],items:[['水を飲みます。','미즈오 노미마스','물을 마십니다'],['日本語を勉強します。','니혼고오 벤쿄오시마스','일본어를 공부합니다'],['店で食べます。','미세데 타베마스','가게에서 먹습니다']]},
+gram4:{title:'동사 현재와 과거',intro:'여행 회화에서 많이 쓰는 정중한 ます형과 ました형을 익혀요.',kind:'grammar',rules:[['ます','현재 또는 습관적인 행동을 정중하게 말해요.','水を飲みます。','물을 마십니다.'],['ました','과거에 한 행동을 정중하게 말해요.','昨日、食べました。','어제 먹었습니다.'],['ません','정중한 부정 표현이에요.','コーヒーを飲みません。','커피를 마시지 않습니다.']],items:[['食べます。','타베마스','먹습니다'],['食べました。','타베마시타','먹었습니다'],['飲みません。','노미마센','마시지 않습니다']]},
+gram5:{title:'부정 표현과 형용사',intro:'‘아니에요’, ‘괜찮아요’, ‘맛있어요’처럼 상태와 느낌을 표현해요.',kind:'grammar',rules:[['じゃありません','명사를 정중하게 부정해요.','学生じゃありません。','학생이 아닙니다.'],['い형용사','い로 끝나는 형용사는 그대로 서술할 수 있어요.','おいしいです。','맛있습니다.'],['な형용사','な형용사는 명사 앞에서 な를 사용해요.','静かな店です。','조용한 가게입니다.']],items:[['学生じゃありません。','가쿠세이쟈 아리마센','학생이 아닙니다'],['おいしいです。','오이시이데스','맛있습니다'],['大丈夫です。','다이조부데스','괜찮습니다']]},
+scene1:{title:'공항과 수하물',intro:'체크인 카운터와 수하물 찾는 곳에서 쓰는 표현이에요.',kind:'phrase',items:[['チェックインをお願いします','첵쿠인오 오네가이시마스','체크인 부탁합니다'],['荷物を預けたいです','니모츠오 아즈케타이데스','짐을 맡기고 싶습니다'],['搭乗口はどこですか','토오조오구치와 도코데스카','탑승구는 어디인가요?'],['荷物が出てきません','니모츠가 데테키마센','수하물이 나오지 않아요']]},
+scene2:{title:'분실물과 도움 요청',intro:'물건을 잃어버렸거나 도움이 필요할 때 사용해요.',kind:'phrase',items:[['かばんをなくしました','카반오 나쿠시마시타','가방을 잃어버렸어요'],['落とし物をしました','오토시모노오 시마시타','물건을 떨어뜨렸어요'],['手伝ってください','테츠닷테 쿠다사이','도와주세요'],['警察はどこですか','케이사츠와 도코데스카','경찰서는 어디인가요?']]},
+scene3:{title:'몸이 아플 때',intro:'약국이나 병원에서 증상을 간단히 설명해요.',kind:'phrase',items:[['気分が悪いです','키분가 와루이데스','몸이 좋지 않아요'],['頭が痛いです','아타마가 이타이데스','머리가 아파요'],['薬局はどこですか','야ッ쿄쿠와 도코데스카','약국은 어디인가요?'],['病院に行きたいです','뵤오인니 이키타이데스','병원에 가고 싶어요']]},
+scene4:{title:'곤란한 상황 설명',intro:'상황을 설명하고 상대방에게 천천히 말해 달라고 요청해요.',kind:'phrase',items:[['助けてください','타스케테 쿠다사이','도와주세요'],['分かりません','와카리마센','모르겠습니다'],['日本語が分かりません','니혼고가 와카리마센','일본어를 모르겠습니다'],['ゆっくり話してください','윳쿠리 하나시테 쿠다사이','천천히 말해 주세요']]}
+});
+
+
+const kanaReading={
+'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'wo','ん':'n',
+'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o','カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko','サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so','タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to','ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no','ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho','マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo','ヤ':'ya','ユ':'yu','ヨ':'yo','ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro','ワ':'wa','ヲ':'wo','ン':'n'
+};
+function getContextKana(id){
+ const c=content[id];if(!c||!c.items)return [];
+ const seen=new Set(),out=[];
+ c.items.forEach(item=>{[...(item[0]||'')].forEach(ch=>{if(kanaReading[ch]&&!seen.has(ch)){seen.add(ch);out.push([ch,kanaReading[ch]])}})});
+ return out;
+}
+const kanaStrokeNotes={
+'あ':['① 가로획을 왼쪽에서 오른쪽으로','② 세로획을 위에서 아래로','③ 마지막 곡선 획을 이어 쓰기'],
+'い':['① 왼쪽 짧은 획','② 오른쪽 긴 곡선 획'],
+'う':['① 위의 짧은 점 획','② 아래 곡선 획'],
+'え':['① 위쪽 짧은 가로획','② 아래쪽 꺾이는 곡선 획'],
+'お':['① 왼쪽 가로·세로 획','② 가운데 세로획','③ 오른쪽 둥근 획'],
+'ア':['① 위쪽 가로획','② 왼쪽에서 아래로 내려가는 획'],
+'イ':['① 왼쪽 삐침','② 오른쪽 세로획'],
+'ウ':['① 위의 짧은 점 획','② 지붕 모양 획','③ 아래쪽 가로획'],
+'エ':['① 위쪽 가로획','② 세로획','③ 아래쪽 가로획'],
+'オ':['① 가로획','② 세로획과 삐침','③ 오른쪽 짧은 획']
+};
+let writingIndex=0,writingItems=[];
+function openWriting(id,items){
+ const c=content[id];writingItems=items||c.items;writingIndex=0;renderWriting(id);
+}
+function renderWriting(id){
+ const c=content[id],item=writingItems[writingIndex],char=item[0],note=kanaStrokeNotes[char]||['① 위쪽 또는 왼쪽 획부터 시작해요.','② 획의 방향을 확인하며 이어 써요.','③ 전체 균형을 맞춰 마무리해요.'];
+ document.getElementById('lesson').innerHTML=`
+ <div class="lessonTop"><button class="exit" onclick="openLesson('${id}')">×</button><div class="bar"><i style="width:${(writingIndex+1)/writingItems.length*100}%"></i></div><span class="heart">✍️ ${writingIndex+1}/${writingItems.length}</span></div>
+ <div class="eyebrow" style="margin-top:22px">WRITE IT · 직접 써보기</div><h1>${char} 쓰기</h1><p class="muted tiny">연한 글자를 보며 손가락이나 마우스로 획을 따라 써 봐요.</p>
+ <div class="writepanel"><div class="writehead"><div><b>${char}</b> <span class="muted tiny">${item[1]}</span></div><span class="pill">획순 가이드</span></div>
+ <div class="strokeSteps">${note.map(s=>`<span class="strokeStep">${s}</span>`).join('')}</div>
+ <div style="position:relative"><canvas id="writeCanvas" class="writecanvas"></canvas><div id="traceGuide" style="pointer-events:none;position:absolute;inset:0;display:grid;place-items:center;font-size:150px;font-weight:800;color:#e4eaed;opacity:.85">${char}</div></div>
+ <div class="writehint">① 안내된 순서대로 획을 나눠 써 보세요. ② 한 번에 완벽하게 쓰기보다 획의 방향과 모양을 익히는 게 중요해요.</div>
+ <div class="writebuttons"><button class="outline" onclick="clearWriting()">지우기</button><button class="outline" onclick="toggleGuide()">글자 가이드 숨기기</button></div></div>
+ <button class="primary" onclick="nextWriting('${id}')">${writingIndex===writingItems.length-1?'쓰기 연습 마치기':'다음 글자'}</button>`;
+ setupCanvas();
+}
+function setupCanvas(){
+ const canvas=document.getElementById('writeCanvas');if(!canvas)return;
+ const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#263238';
+ let drawing=false;
+ function pos(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ canvas.onpointerdown=e=>{drawing=true;canvas.setPointerCapture(e.pointerId);const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};
+ canvas.onpointermove=e=>{if(!drawing)return;const [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()};
+ canvas.onpointerup=()=>{drawing=false};canvas.onpointercancel=()=>{drawing=false};
+}
+function clearWriting(){const c=document.getElementById('writeCanvas');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function toggleGuide(){const g=document.getElementById('traceGuide');if(g)g.style.opacity=g.style.opacity==='0'?'0.85':'0'}
+function nextWriting(id){writingIndex++;if(writingIndex>=writingItems.length){data.xp+=5;persist();document.getElementById('lesson').innerHTML=`<div class="center"><div class="medal">✍️</div><h1>쓰기 연습 완료!</h1><p class="muted">글자를 직접 써 봤어요. 손으로 반복하면 모양을 더 잘 기억할 수 있어요.</p><button class="primary" onclick='beginContextKanaQuiz("${id}",${JSON.stringify(writingItems)})'>읽기 퀴즈로 확인하기</button><button class="outline" style="width:100%;margin-top:10px" onclick="showTab('path',document.querySelectorAll('.nav button')[0])">학습 경로로</button></div>`;return}renderWriting(id)}
+
+let data=JSON.parse(localStorage.getItem('nihongo_big')||'{"done":[],"xp":0,"correct":0,"attempts":0,"streak":0}');
+data.wrongNotes=data.wrongNotes||[];
+data.daily=data.daily||{};
+let savedPhrases=JSON.parse(localStorage.getItem('nihongo_saved_phrases')||'[]');
+function isSaved(jp){return savedPhrases.some(x=>x.jp===jp)}
+function toggleSaved(jp,read,meaning){
+ if(isSaved(jp))savedPhrases=savedPhrases.filter(x=>x.jp!==jp);
+ else savedPhrases.push({jp,read,meaning});
+ localStorage.setItem('nihongo_saved_phrases',JSON.stringify(savedPhrases));
+ if(!document.getElementById('review').classList.contains('hidden'))renderReview();
+ else if(current && content[current])openLesson(current);
+ else renderReview();
+}
+let reviewSection='saved';
+function renderReview(){
+ const root=document.getElementById('review');
+ root.innerHTML=`<div class="section-kicker">MY REVIEW</div><h1>복습 센터</h1>
+ <div class="feature-tabs">
+  <button class="${reviewSection==='saved'?'active':''}" onclick="setReviewSection('saved')">🔖 저장한 표현</button>
+  <button class="${reviewSection==='wrong'?'active':''}" onclick="setReviewSection('wrong')">📝 오답노트</button>
+  <button class="${reviewSection==='dialogue'?'active':''}" onclick="setReviewSection('dialogue')">🗣️ 상황별 대화</button>
+ </div><div id="reviewContent"></div>`;
+ renderReviewSection();
+}
+function setReviewSection(section){reviewSection=section;renderReview()}
+function renderReviewSection(){
+ const root=document.getElementById('reviewContent');if(!root)return;
+ if(reviewSection==='saved'){
+  if(!savedPhrases.length){root.innerHTML=`<div class="learnCard center" style="padding:28px 18px"><div style="font-size:42px">🔖</div><h2 style="margin:10px 0">아직 저장한 표현이 없어</h2><p class="muted tiny">레슨에서 기억하고 싶은 문장 옆의 저장 버튼을 눌러 봐.</p><button class="primary" onclick="openLesson('greet1')">표현 배우러 가기</button></div>`;return;}
+  root.innerHTML=`<div class="stats"><div class="stat"><b>${savedPhrases.length}</b><small>저장한 표현</small></div><div class="stat"><b>🔊</b><small>발음 듣기</small></div><div class="stat"><b>↻</b><small>반복 복습</small></div></div><div class="learnCard">${savedPhrases.map((x,i)=>`<div class="review-list-item"><div><div class="jp">${x.jp}</div><div class="reading">${x.read}</div><div class="sub">${x.meaning}</div></div><div style="display:grid;gap:6px"><button class="review-action" onclick="speak(savedPhrases[${i}].jp)">🔊 듣기</button><button class="review-action saved" onclick="toggleSaved(savedPhrases[${i}].jp,savedPhrases[${i}].read,savedPhrases[${i}].meaning)">저장 해제</button></div></div>`).join('')}</div><button class="primary" onclick="startSavedReview()">저장한 표현 반복 퀴즈</button>`;
+ }else if(reviewSection==='wrong'){
+  const notes=data.wrongNotes||[];
+  if(!notes.length){root.innerHTML=`<div class="learnCard center" style="padding:26px"><div style="font-size:40px">✨</div><h2>아직 오답이 없어</h2><p class="muted tiny">퀴즈에서 틀린 문제는 자동으로 여기에 모여. 틀린 문제를 다시 풀면서 약점을 줄여 보자.</p></div>`;return;}
+  root.innerHTML=`<div class="stats"><div class="stat"><b>${notes.length}</b><small>오답 항목</small></div><div class="stat"><b>${notes.reduce((s,x)=>s+x.count,0)}</b><small>누적 오답</small></div><div class="stat"><b>${notes.filter(x=>x.kind==='phrase').length}</b><small>표현 문제</small></div></div><div class="learnCard">${notes.slice().reverse().map((x,i)=>`<div class="note-row"><div style="font-size:19px;font-weight:900">${x.q}</div>${x.read?`<div class="reading">${x.read}</div>`:''}<div class="meaning">정답: ${x.answer}</div><div class="note-meta">틀린 횟수 ${x.count}회 · ${x.kind==='kana'?'문자':'표현'}</div></div>`).join('')}</div><button class="primary" onclick="startWrongReview()">오답 다시 풀기</button><button class="outline" style="width:100%;margin-top:9px" onclick="clearWrongNotes()">오답노트 비우기</button>`;
+ }else{
+  root.innerHTML=`<p class="muted tiny">여행에서 자주 마주치는 장면을 골라 실제 대화처럼 연습해 봐.</p><div class="learnCard"><div style="font-size:30px">🍜</div><b>식당에서 주문하기</b><p class="muted tiny">자리 안내부터 주문까지</p><button class="outline" style="width:100%" onclick="startDialogue('restaurant')">대화 시작</button></div><div class="learnCard"><div style="font-size:30px">🚉</div><b>역에서 표 구매하기</b><p class="muted tiny">목적지를 말하고 표 구매하기</p><button class="outline" style="width:100%" onclick="startDialogue('station')">대화 시작</button></div><div class="learnCard"><div style="font-size:30px">🏨</div><b>호텔 체크인하기</b><p class="muted tiny">예약 확인과 체크인 요청</p><button class="outline" style="width:100%" onclick="startDialogue('hotel')">대화 시작</button></div>`;
+ }
+}
+function clearWrongNotes(){if(confirm('오답노트를 모두 비울까?')){data.wrongNotes=[];persist();renderReviewSection()}}
+function startWrongReview(){
+ const notes=data.wrongNotes||[];if(!notes.length)return;
+ current='wrongReview';quiz=notes.map(x=>({q:x.q,read:x.read,a:x.answer,kind:x.kind,opts:[]})).map(q=>({...q,opts:[q.a,...notes.map(x=>x.answer).filter(a=>a!==q.a).slice(0,3)].sort(()=>Math.random()-.5)}));
+ if(quiz.length>1)quiz=quiz.sort(()=>Math.random()-.5);
+ showTab('lesson',document.querySelectorAll('.nav button')[1]);startQuestions(quiz[0].kind==='kana'?'kana':'phrase');
+}
+const dialogueSets={
+ restaurant:{title:'식당에서 주문하기',steps:[
+  {jp:'いらっしゃいませ。',read:'이랏샤이마세',meaning:'어서 오세요.',prompt:'직원에게 2명이라고 말해 보자.',opts:[['二人です。','후타리데스','두 명이에요.'],['一人です。','히토리데스','한 명이에요.'],['お会計お願いします。','오카이케이 오네가이시마스','계산 부탁합니다.']],correct:0},
+  {jp:'ご注文はお決まりですか。',read:'고추우몬와 오키마리데스카',meaning:'주문하시겠습니까?',prompt:'물 한 잔을 주문해 보자.',opts:[['水をください。','미즈오 쿠다사이','물을 주세요.'],['駅はどこですか。','에키와 도코데스카','역은 어디인가요?'],['予約しています。','요야쿠시테이마스','예약했습니다.']],correct:0},
+  {jp:'ほかにご注文はありますか。',read:'호카니 고추우몬와 아리마스카',meaning:'더 주문하시겠습니까?',prompt:'이것만으로 괜찮다고 말해 보자.',opts:[['これだけで大丈夫です。','코레다케데 다이죠오부데스','이것만으로 괜찮아요.'],['もう一度お願いします。','모오 이치도 오네가이시마스','한 번 더 부탁합니다.'],['英語は話せますか。','에이고와 하나세마스카','영어 할 수 있나요?']],correct:0}
+ ]},
+ station:{title:'역에서 표 구매하기',steps:[
+  {jp:'どちらまで行きますか。',read:'도치라마데 이키마스카',meaning:'어디까지 가십니까?',prompt:'오사카까지 간다고 말해 보자.',opts:[['大阪までお願いします。','오오사카마데 오네가이시마스','오사카까지 부탁합니다.'],['水をください。','미즈오 쿠다사이','물을 주세요.'],['二人です。','후타리데스','두 명이에요.']],correct:0},
+  {jp:'片道ですか、往復ですか。',read:'카타미치데스카 오오후쿠데스카',meaning:'편도인가요, 왕복인가요?',prompt:'왕복이라고 대답해 보자.',opts:[['往復です。','오오후쿠데스','왕복이에요.'],['初めてです。','하지메테데스','처음이에요.'],['大丈夫です。','다이죠오부데스','괜찮아요.']],correct:0},
+  {jp:'何名様ですか。',read:'난메이사마데스카',meaning:'몇 분이신가요?',prompt:'한 명이라고 대답해 보자.',opts:[['一人です。','히토리데스','한 명이에요.'],['ここで食べます。','코코데 타베마스','여기서 먹어요.'],['これをください。','코레오 쿠다사이','이걸 주세요.']],correct:0}
+ ]},
+ hotel:{title:'호텔 체크인하기',steps:[
+  {jp:'いらっしゃいませ。ご予約ですか。',read:'이랏샤이마세. 고요야쿠데스카',meaning:'어서 오세요. 예약하셨나요?',prompt:'예약했다고 말해 보자.',opts:[['予約しています。','요야쿠시테이마스','예약했습니다.'],['予約していません。','요야쿠시테이마센','예약하지 않았습니다.'],['水をください。','미즈오 쿠다사이','물을 주세요.']],correct:0},
+  {jp:'お名前をお願いします。',read:'오나마에오 오네가이시마스',meaning:'성함을 말씀해 주세요.',prompt:'이름을 말하기 어렵다면 예약자 이름을 보여주겠다고 해 보자.',opts:[['名前を見せます。','나마에오 미세마스','이름을 보여드릴게요.'],['駅に行きます。','에키니 이키마스','역에 갑니다.'],['これを食べます。','코레오 타베마스','이걸 먹습니다.']],correct:0},
+  {jp:'パスポートをお願いします。',read:'파스포오토오 오네가이시마스',meaning:'여권을 부탁합니다.',prompt:'여권을 건네며 말해 보자.',opts:[['はい、どうぞ。','하이, 도오조','네, 여기 있습니다.'],['いいえ、けっこうです。','이이에, 켓코오데스','아니요, 괜찮습니다.'],['どこですか。','도코데스카','어디인가요?']],correct:0}
+ ]}
+};
+let dialogueKey='',dialogueIndex=0,dialogueScore=0;
+function startDialogue(key){dialogueKey=key;dialogueIndex=0;dialogueScore=0;showTab('lesson',document.querySelectorAll('.nav button')[1]);renderDialogue()}
+function renderDialogue(){
+ const set=dialogueSets[dialogueKey],s=set.steps[dialogueIndex];
+ document.getElementById('lesson').innerHTML=`<div class="lessonTop"><button class="exit" onclick="showTab('review',document.querySelectorAll('.nav button')[2])">×</button><div class="bar"><i style="width:${dialogueIndex/set.steps.length*100}%"></i></div></div><div class="eyebrow" style="margin-top:24px">SITUATION · ${dialogueIndex+1}/${set.steps.length}</div><h1>${set.title}</h1><div class="dialogue-bubble"><div class="jp">${s.jp}</div><div class="reading">${s.read}</div><div class="meaning">${s.meaning}</div></div><div class="question">${s.prompt}</div>${s.opts.map((o,i)=>`<button class="dialogue-choice" onclick="chooseDialogue(${i})"><div class="jp">${o[0]}</div><div class="reading">${o[1]}</div><div class="meaning">${o[2]}</div></button>`).join('')}<div id="dialogueFeedback"></div>`;
+}
+function chooseDialogue(i){
+ const s=dialogueSets[dialogueKey].steps[dialogueIndex],ok=i===s.correct;
+ data.attempts++;const dayKey=new Date().toISOString().slice(0,10);data.daily[dayKey]=data.daily[dayKey]||{attempts:0,correct:0};data.daily[dayKey].attempts++;if(ok){data.daily[dayKey].correct++;data.correct++;dialogueScore++;}else addWrongNote(s.opts[i][0],s.opts[i][1],s.opts[i][2],s.opts[s.correct][2],'phrase');
+ persist();
+ document.querySelectorAll('.dialogue-choice').forEach((b,j)=>{b.disabled=true;if(j===s.correct)b.style.borderColor='var(--g)';else if(j===i)b.style.borderColor='var(--red)'});
+ document.getElementById('dialogueFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'좋아! 자연스러운 대답이야.':'정답은 '+s.opts[s.correct][0]+' ('+s.opts[s.correct][1]+') 이야.'}</div><button class="primary" onclick="nextDialogue()">계속하기</button>`;
+}
+function nextDialogue(){
+ const set=dialogueSets[dialogueKey];dialogueIndex++;
+ if(dialogueIndex<set.steps.length){renderDialogue();return;}
+ document.getElementById('lesson').innerHTML=`<div class="center"><div class="medal">🗣️</div><h1>대화 연습 완료!</h1><p class="muted">${set.steps.length}개 상황 중 ${dialogueScore}개를 맞혔어.</p><div class="learnCard"><b style="font-size:24px;color:var(--gd)">${Math.round(dialogueScore/set.steps.length*100)}%</b><p class="tiny muted">정답률</p></div><button class="primary" onclick="showTab('review',document.querySelectorAll('.nav button')[2])">복습 센터로</button></div>`;
+}
+function startSavedReview(){
+ if(!savedPhrases.length)return;
+ current='savedReview';
+ showTab('lesson',document.querySelectorAll('.nav button')[1]);
+ quiz=[1,2,3].flatMap(round=>savedPhrases.map(x=>({q:x.jp,read:x.read,a:x.meaning,round})).sort(()=>Math.random()-.5));
+ quiz=quiz.map(q=>({...q,opts:[q.a,...savedPhrases.map(x=>x.meaning).filter(x=>x!==q.a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}));
+ startQuestions('phrase');
+}
+function closeQuestion(){if(current==='savedReview'){showTab('review',document.querySelectorAll('.nav button')[2]);}else openLesson(current);}
+
+let current='',quiz=[],qi=0,lessonCorrect=0,selected=null,mode='study';
+data.done=data.done.filter(id=>allLessons().includes(id));
+function persist(){
+ const today=new Date().toISOString().slice(0,10);
+ if(data.attempts>0){data.daily[today]=data.daily[today]||{attempts:0,correct:0};}
+ localStorage.setItem('nihongo_big',JSON.stringify(data));refresh();
+}
+function allLessons(){return curriculum.flatMap(u=>u.lessons.map(x=>x[0]))}
+function refresh(){
+ let total=allLessons().length,n=data.done.length;
+ ['completed','pDone'].forEach(id=>document.getElementById(id).textContent=n);
+ ['totalxp','pXp','xp'].forEach(id=>document.getElementById(id).textContent=data.xp);
+ ['accuracy','pAcc'].forEach(id=>document.getElementById(id).textContent=data.attempts?Math.round(data.correct/data.attempts*100)+'%':'—');
+ document.getElementById('allbar').style.width=n/total*100+'%';document.getElementById('alltext').textContent=n+' / '+total+' 레슨 완료';
+ const a=document.getElementById('analytics');
+ if(a){
+  const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-(6-i));let key=d.toISOString().slice(0,10);return {key,label:['일','월','화','수','목','금','토'][d.getDay()],v:(data.daily&&data.daily[key])?data.daily[key].attempts:0}});
+  const max=Math.max(1,...days.map(x=>x.v));
+  a.innerHTML=`<div class="learnCard"><b>최근 7일 학습량</b><div class="chart-bars">${days.map(x=>`<div class="chart-day"><i style="height:${Math.max(3,x.v/max*75)}px"></i>${x.label}</div>`).join('')}</div><p class="tiny muted">하루별 퀴즈 응답 수</p></div><div class="stats"><div class="stat"><b>${data.attempts||0}</b><small>누적 문제 수</small></div><div class="stat"><b>${data.correct||0}</b><small>정답 수</small></div><div class="stat"><b>${data.wrongNotes?data.wrongNotes.length:0}</b><small>오답 항목</small></div></div><div class="learnCard"><b>학습 요약</b><p class="tiny muted">전체 정답률 ${data.attempts?Math.round(data.correct/data.attempts*100):0}% · 완료 레슨 ${n}/${total} · 저장한 표현 ${savedPhrases.length}개</p></div>`;
+ }
+}
+function renderPath(){
+ let html='';
+ curriculum.forEach((u)=>{
+  const count=u.lessons.filter(l=>data.done.includes(l[0])).length;
+  html+=`<section style="margin-bottom:22px"><div class="unithead" style="background:${u.color};border-radius:17px"><div><h3>${u.title}</h3><small>${u.desc}</small></div><div style="font-size:27px">${u.icon}</div></div><div class="unitbody" style="border-radius:0 0 17px 17px"><div class="unitfoot" style="margin:0 0 12px">${count} / ${u.lessons.length} 레슨 완료</div><div class="nodes">`;
+  u.lessons.forEach((l,li)=>{
+   let done=data.done.includes(l[0]),unlocked=done||li===0||data.done.includes(u.lessons[li-1][0]);
+   html+=`<button class="node ${done?'done':''} ${unlocked?'':'locked'}" ${unlocked?`onclick="openLesson('${l[0]}')"`:''}><span class="bubble">${done?'✓':unlocked?(l[2]||li+1):'🔒'}</span><span>${l[1]}</span></button>`;
+  });
+  html+=`</div></div></section>`;
+ });
+ document.getElementById('units').innerHTML=html;
+}
+function showTab(id,btn){document.querySelectorAll('main').forEach(m=>m.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn?.classList.add('active');if(id==='path')renderPath();if(id==='profile')refresh();if(id==='review')renderReview()}
+function findLesson(id){return curriculum.flatMap(u=>u.lessons).find(l=>l[0]===id)}
+const grammarReadings={
+ '私は学生です。':'와타시와 가쿠세이데스',
+ 'これは水です。':'코레와 미즈데스',
+ 'これは水ですか。':'코레와 미즈데스카',
+ '私は韓国人です。':'와타시와 칸코쿠진데스',
+ 'これは私のかばんです。':'코레와 와타시노 카반데스',
+ 'これは私のかばんです。':'코레와 와타시노 카반데스',
+ '水を飲みます。':'미즈오 노미마스',
+ 'レストランで食べます。':'레스토랑데 타베마스',
+ '昨日、食べました。':'키노오 타베마시타',
+ 'コーヒーを飲みません。':'코오히이오 노미마센',
+ '学生じゃありません。':'가쿠세이쟈 아리마센',
+ 'おいしいです。':'오이시이데스',
+ '静かな店です。':'시즈카나 미세데스'
+};
+function openLesson(id){
+ current=id;let c=content[id];if(!c){alert('이 레슨은 준비 중이에요.');return}
+ showTab('lesson',document.querySelectorAll('.nav button')[1]);
+ let out=`<div class="lessonTop"><button class="exit" onclick="showTab('path',document.querySelectorAll('.nav button')[0])">×</button><div class="bar"><i id="lessonbar" style="width:0%"></i></div></div><div class="eyebrow" style="margin-top:22px">LESSON · ${findLesson(id)[1]}</div><h1>${c.title}</h1><p class="muted tiny">${c.intro}</p>`;
+ if(c.kind==='grammar'){
+  out+=`<div class="learnCard"><b>오늘의 문법 포인트</b>${c.rules.map(([name,desc,ex,meaning])=>`<div class="phrase"><b>${name}</b><div class="meaning" style="margin:5px 0">${desc}</div><div style="font-size:18px;font-weight:800">${ex}</div><div class="reading">${grammarReadings[ex]||'발음 표기 준비 중'}</div><div class="meaning">${meaning}</div></div>`).join('')}</div><div class="learnCard"><b>예문으로 확인하기</b>${c.items.map(([jp,read,meaning])=>`<div class="phrase"><b>${jp}</b><div class="reading">${read}</div><div class="meaning">${meaning}</div><button class="review-action ${isSaved(jp)?'saved':''}" style="margin-top:7px" onclick="toggleSaved('${jp}','${read}','${meaning}')">${isSaved(jp)?'★ 저장됨':'☆ 표현 저장'}</button></div>`).join('')}</div><button class="primary" onclick="beginPhraseQuiz('${id}')">반복 연습 · 3회 반복 · +10 XP</button>`;
+ }else{
+  out+=`<div class="learnCard"><b>오늘의 핵심 표현</b>${c.items.map(([jp,read,meaning])=>`<div class="phrase"><b>${jp}</b><div class="reading">${read}</div><div class="meaning">${meaning}</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button class="outline" style="padding:6px 10px;font-size:12px" onclick="speak('${jp}')">🔊 발음 듣기</button><button class="review-action ${isSaved(jp)?'saved':''}" onclick="toggleSaved('${jp}','${read}','${meaning}')">${isSaved(jp)?'★ 저장됨':'☆ 표현 저장'}</button></div></div>`).join('')}</div>`;
+  const kana=getContextKana(id);
+  if(kana.length){
+   out+=`<div class="learnCard"><b>🔤 이 상황에서 만나는 문자</b><p class="tiny muted">이번 표현에 실제로 등장하는 히라가나와 가타카나만 골랐어. 소리와 모양을 익히고 직접 써 봐.</p><div class="kanaGrid">${kana.map(([k,r])=>`<button class="kana" onclick="speak('${r}')"><strong>${k}</strong><small>${r}</small></button>`).join('')}</div><button class="outline" style="width:100%" onclick='openWriting("${id}",${JSON.stringify(kana)})'>✍️ 이번 챕터 문자 쓰기</button><button class="outline" style="width:100%;margin-top:8px" onclick='beginContextKanaQuiz("${id}",${JSON.stringify(kana)})'>문자 읽기 퀴즈</button></div>`;
+  }
+  out+=`<div class="learnCard"><b>학습 팁</b><p class="tiny muted">표현을 소리 내어 읽고, 한국어 뜻을 가린 채 의미를 떠올려 봐. 실제 상황을 상상하며 반복해 봐.</p></div><button class="primary" onclick="beginPhraseQuiz('${id}')">반복 연습 · 3회 반복 · +10 XP</button>`;
+ }
+ document.getElementById('lesson').innerHTML=out;
+}
+function beginContextKanaQuiz(id,items){
+ current=id;
+ quiz=items.map(([k,r])=>({q:k,a:r,opts:[]})).map(q=>({...q,opts:[q.a,...items.map(x=>x[1]).filter(x=>x!==q.a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}));
+ startQuestions('kana');
+}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.82;speechSynthesis.speak(u)}}
+function beginQuiz(id){let c=content[id];let pool=c.kind==='review'?hiraRows.flatMap((r,i)=>r.map((k,j)=>k?[k,romRows[i][j]]:null).filter(Boolean)):c.items;quiz=pool.map(([k,r])=>({q:k,a:r,opts:[]}));if(quiz.length>6)quiz=quiz.slice(0,6);quiz=quiz.map((q,i)=>{let all=pool.map(x=>x[1]);let wrong=all.filter(x=>x!==q.a).sort(()=>Math.random()-.5).slice(0,3);return {...q,opts:[q.a,...wrong].sort(()=>Math.random()-.5)}});startQuestions('kana')}
+function beginPhraseQuiz(id){
+ let c=content[id];
+ // 같은 표현을 한 번만 묻지 않고, 세 라운드에 걸쳐 순서를 섞어 반복 노출해요.
+ quiz=[1,2,3].flatMap(round=>c.items.map(([q,r,a])=>({q,read:r,a,round,opts:[]})).sort(()=>Math.random()-.5));
+ quiz=quiz.map(q=>({...q,opts:[q.a,...c.items.map(x=>x[2]).filter(x=>x!==q.a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}));
+ startQuestions('phrase')
+}
+function startQuestions(m){mode=m;qi=0;lessonCorrect=0;renderQuestion()}
+function renderQuestion(){let q=quiz[qi];let total=quiz.length;document.getElementById('lesson').innerHTML=`<div class="lessonTop"><button class="exit" onclick="closeQuestion()">×</button><div class="bar"><i style="width:${qi/total*100}%"></i></div></div><div class="eyebrow" style="margin-top:25px">${mode==='phrase'?`반복 ${q.round} / 3 · 표현 ${qi+1} / ${total}`:`연습 문제 ${qi+1} / ${total}`}</div><div class="question">${mode==='kana'?'이 글자의 발음은?':'같은 표현을 세 번 만나며 익혀 봐요. 뜻을 골라 보세요.'}</div><div class="target" style="${mode==='phrase'?'font-size:38px;margin-bottom:4px':''}">${q.q}</div>${mode==='phrase'&&q.read?`<div class="reading center" style="font-size:16px;margin:0 0 14px">(${q.read})</div>`:''}<div class="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="choose(this,${i})">${o}</button>`).join('')}</div><div id="feedback"></div>`}
+function addWrongNote(q,read,answer,correct,kind){
+ let item=data.wrongNotes.find(x=>x.q===q&&x.answer===correct);
+ if(item)item.count++;else data.wrongNotes.push({q,read,answer:correct,count:1,kind:kind||'phrase'});
+}
+function choose(el,i){if(document.querySelector('.answer.right,.answer.wrong'))return;let q=quiz[qi],v=q.opts[i],ok=v===q.a;data.attempts++;const dayKey=new Date().toISOString().slice(0,10);data.daily[dayKey]=data.daily[dayKey]||{attempts:0,correct:0};data.daily[dayKey].attempts++;if(ok){data.daily[dayKey].correct++;lessonCorrect++;data.correct++;el.classList.add('right')}else{addWrongNote(q.q,q.read,v,q.a,mode==='kana'?'kana':'phrase');el.classList.add('wrong');document.querySelectorAll('.answer').forEach(b=>{if(b.textContent===q.a)b.classList.add('right')})}persist();document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'정확해요! 🎉':'정답은 '+q.a+' 이에요.'}</div><button class="primary" onclick="nextQuestion()">계속하기</button>`}
+function nextQuestion(){qi++;if(qi<quiz.length){renderQuestion();return}let perfect=lessonCorrect===quiz.length;if(current!=='savedReview'&&current!=='wrongReview'&&!data.done.includes(current)){data.done.push(current);data.xp+=10;data.streak=Math.max(1,data.streak);persist()}let reviewMode=current==='savedReview'||current==='wrongReview';document.getElementById('lesson').innerHTML=`<div class="center"><div class="medal">${perfect?'🏆':'🎉'}</div><div class="eyebrow">${reviewMode?'REVIEW COMPLETE':'LESSON COMPLETE'}</div><h1>${current==='wrongReview'?'오답 복습 완료!':current==='savedReview'?'표현 복습 완료!':'레슨 완료!'}</h1><p class="muted">${quiz.length}문제 중 ${lessonCorrect}문제를 맞혔어요.</p>${reviewMode?'':`<div class="learnCard"><b style="font-size:25px;color:var(--gd)">+10 XP</b><p class="tiny muted">꾸준히 쌓은 한 걸음이 실력이 돼요.</p></div>`}<button class="primary" onclick="${reviewMode?`reviewSection='${current==='wrongReview'?'wrong':'saved'}';showTab('review',document.querySelectorAll('.nav button')[2])`:`showTab('path',document.querySelectorAll('.nav button')[0])`}">${current==='wrongReview'?'오답노트로 돌아가기':current==='savedReview'?'저장한 표현으로 돌아가기':'학습 경로로 돌아가기'}</button>${reviewMode?'':`<button class="outline" style="width:100%;margin-top:10px" onclick="openLesson('${current}')">레슨 다시 보기</button>`}</div>`}
+function resetProgress(){if(confirm('완료한 레슨과 XP 기록을 모두 초기화할까요?')){data={done:[],xp:0,correct:0,attempts:0,streak:0,wrongNotes:[],daily:{}};persist();renderPath()}}
+renderPath();refresh();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('오프라인 기능을 준비하지 못했어요.', err);
+    });
+  });
+}
+</script>
+</body></html>
